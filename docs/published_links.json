@@ -1,0 +1,11 @@
+{
+  "github_repo": "https://github.com/ridloabelian/quantreality",
+  "dataset": "https://huggingface.co/datasets/ridloabelian/extreme-quant-reality-bench",
+  "space": "https://huggingface.co/spaces/ridloabelian/quant-reality-checker",
+  "space_static": "https://ridloabelian-quant-reality-checker.static.hf.space",
+  "mixedquant_model": "https://huggingface.co/ridloabelian/nusaagent-qwen3-4b-mixedquant-gguf",
+  "upstream_target_model": "https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+  "upstream_discussion_num": 1,
+  "upstream_discussion_url": "https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB/discussions/1",
+  "upstream_discussion_title": "Constructive Notes & L4 Cold-I/O Benchmark: Storage Accounting (18.56 GB), Page-Cache Behavior, config.json & Runtime Scope"
+}

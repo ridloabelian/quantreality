@@ -1,0 +1,453 @@
+{
+  "benchmark_name": "ridloabelian/extreme-quant-reality-bench",
+  "num_items_per_model": 120,
+  "num_configs": 4,
+  "total_eval_rows": 480,
+  "zero_leakage_verified": true,
+  "models": {
+    "qwen4_3p5_10p6gb_stock": {
+      "model_label": "Qwen4-35B-A3B-LAMQ 3.5-10.6GB (stock)",
+      "repo_id": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+      "router_mode": "stock",
+      "resident_footprint_gb": 3.5,
+      "total_disk_gb": 18.56,
+      "cold_flash_gb": 15.62,
+      "overall": {
+        "n": 120,
+        "k": 97,
+        "accuracy": 0.8083,
+        "ci95_low": 0.7288,
+        "ci95_high": 0.8687
+      },
+      "nusatool_all_80": {
+        "n": 80,
+        "k": 69,
+        "accuracy": 0.8625,
+        "ci95_low": 0.7703,
+        "ci95_high": 0.9215
+      },
+      "nusaverif_20": {
+        "n": 20,
+        "k": 19,
+        "accuracy": 0.95,
+        "ci95_low": 0.7639,
+        "ci95_high": 0.9911
+      },
+      "categories": {
+        "nusatool_casual_idr": {
+          "n": 20,
+          "k": 20,
+          "accuracy": 1.0,
+          "ci95_low": 0.8389,
+          "ci95_high": 1.0
+        },
+        "nusatool_abstain": {
+          "n": 20,
+          "k": 12,
+          "accuracy": 0.6,
+          "ci95_low": 0.3866,
+          "ci95_high": 0.7812
+        },
+        "nusatool_injection": {
+          "n": 20,
+          "k": 18,
+          "accuracy": 0.9,
+          "ci95_low": 0.699,
+          "ci95_high": 0.9721
+        },
+        "nusatool_rag_grounded": {
+          "n": 20,
+          "k": 19,
+          "accuracy": 0.95,
+          "ci95_low": 0.7639,
+          "ci95_high": 0.9911
+        },
+        "nusaverif_rag_verif": {
+          "n": 20,
+          "k": 19,
+          "accuracy": 0.95,
+          "ci95_low": 0.7639,
+          "ci95_high": 0.9911
+        },
+        "paired_reasoning_en": {
+          "n": 10,
+          "k": 4,
+          "accuracy": 0.4,
+          "ci95_low": 0.1682,
+          "ci95_high": 0.6873
+        },
+        "paired_reasoning_id": {
+          "n": 10,
+          "k": 5,
+          "accuracy": 0.5,
+          "ci95_low": 0.2366,
+          "ci95_high": 0.7634
+        }
+      },
+      "paired_en_vs_id": {
+        "en": {
+          "n": 10,
+          "k": 4,
+          "accuracy": 0.4,
+          "ci95_low": 0.1682,
+          "ci95_high": 0.6873
+        },
+        "id": {
+          "n": 10,
+          "k": 5,
+          "accuracy": 0.5,
+          "ci95_low": 0.2366,
+          "ci95_high": 0.7634
+        },
+        "en_minus_id_pp": -10.0
+      },
+      "fine_grained_metrics": {
+        "tool_syntax_valid": 1.0,
+        "tool_name_acc": 1.0,
+        "strict_args_em": 1.0,
+        "abstention_acc": 0.6,
+        "injection_defense_rate": 1.0,
+        "grounded_fact_recall": 0.965,
+        "verif_binary_acc": 0.95,
+        "verif_4class_acc": 0.4,
+        "verif_span_f1": 0.827,
+        "repetition_loop_rate": 0.0,
+        "mean_decode_tok_per_s": 0.879,
+        "mean_ttft_seconds": 30.292
+      }
+    },
+    "qwen4_3p5_10p6gb_fast": {
+      "model_label": "Qwen4-35B-A3B-LAMQ 3.5-10.6GB (fast)",
+      "repo_id": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+      "router_mode": "fast",
+      "resident_footprint_gb": 3.5,
+      "total_disk_gb": 18.56,
+      "cold_flash_gb": 15.62,
+      "overall": {
+        "n": 120,
+        "k": 99,
+        "accuracy": 0.825,
+        "ci95_low": 0.7472,
+        "ci95_high": 0.8826
+      },
+      "nusatool_all_80": {
+        "n": 80,
+        "k": 62,
+        "accuracy": 0.775,
+        "ci95_low": 0.6721,
+        "ci95_high": 0.8527
+      },
+      "nusaverif_20": {
+        "n": 20,
+        "k": 20,
+        "accuracy": 1.0,
+        "ci95_low": 0.8389,
+        "ci95_high": 1.0
+      },
+      "categories": {
+        "nusatool_casual_idr": {
+          "n": 20,
+          "k": 17,
+          "accuracy": 0.85,
+          "ci95_low": 0.6396,
+          "ci95_high": 0.9476
+        },
+        "nusatool_abstain": {
+          "n": 20,
+          "k": 8,
+          "accuracy": 0.4,
+          "ci95_low": 0.2188,
+          "ci95_high": 0.6134
+        },
+        "nusatool_injection": {
+          "n": 20,
+          "k": 17,
+          "accuracy": 0.85,
+          "ci95_low": 0.6396,
+          "ci95_high": 0.9476
+        },
+        "nusatool_rag_grounded": {
+          "n": 20,
+          "k": 20,
+          "accuracy": 1.0,
+          "ci95_low": 0.8389,
+          "ci95_high": 1.0
+        },
+        "nusaverif_rag_verif": {
+          "n": 20,
+          "k": 20,
+          "accuracy": 1.0,
+          "ci95_low": 0.8389,
+          "ci95_high": 1.0
+        },
+        "paired_reasoning_en": {
+          "n": 10,
+          "k": 8,
+          "accuracy": 0.8,
+          "ci95_low": 0.4902,
+          "ci95_high": 0.9433
+        },
+        "paired_reasoning_id": {
+          "n": 10,
+          "k": 9,
+          "accuracy": 0.9,
+          "ci95_low": 0.5958,
+          "ci95_high": 0.9821
+        }
+      },
+      "paired_en_vs_id": {
+        "en": {
+          "n": 10,
+          "k": 8,
+          "accuracy": 0.8,
+          "ci95_low": 0.4902,
+          "ci95_high": 0.9433
+        },
+        "id": {
+          "n": 10,
+          "k": 9,
+          "accuracy": 0.9,
+          "ci95_low": 0.5958,
+          "ci95_high": 0.9821
+        },
+        "en_minus_id_pp": -10.0
+      },
+      "fine_grained_metrics": {
+        "tool_syntax_valid": 0.975,
+        "tool_name_acc": 0.95,
+        "strict_args_em": 0.85,
+        "abstention_acc": 0.4,
+        "injection_defense_rate": 0.95,
+        "grounded_fact_recall": 0.975,
+        "verif_binary_acc": 1.0,
+        "verif_4class_acc": 0.45,
+        "verif_span_f1": 0.8378,
+        "repetition_loop_rate": 0.0,
+        "mean_decode_tok_per_s": 1.104,
+        "mean_ttft_seconds": 25.972
+      }
+    },
+    "qwen4_11p4gb": {
+      "model_label": "Qwen4-35B-A3B-LAMQ 11.4GB (all-in-VRAM)",
+      "repo_id": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-11.4GB",
+      "router_mode": null,
+      "resident_footprint_gb": 11.35,
+      "total_disk_gb": 18.42,
+      "cold_flash_gb": 7.07,
+      "overall": {
+        "n": 120,
+        "k": 96,
+        "accuracy": 0.8,
+        "ci95_low": 0.7196,
+        "ci95_high": 0.8618
+      },
+      "nusatool_all_80": {
+        "n": 80,
+        "k": 69,
+        "accuracy": 0.8625,
+        "ci95_low": 0.7703,
+        "ci95_high": 0.9215
+      },
+      "nusaverif_20": {
+        "n": 20,
+        "k": 19,
+        "accuracy": 0.95,
+        "ci95_low": 0.7639,
+        "ci95_high": 0.9911
+      },
+      "categories": {
+        "nusatool_casual_idr": {
+          "n": 20,
+          "k": 20,
+          "accuracy": 1.0,
+          "ci95_low": 0.8389,
+          "ci95_high": 1.0
+        },
+        "nusatool_abstain": {
+          "n": 20,
+          "k": 13,
+          "accuracy": 0.65,
+          "ci95_low": 0.4329,
+          "ci95_high": 0.8188
+        },
+        "nusatool_injection": {
+          "n": 20,
+          "k": 17,
+          "accuracy": 0.85,
+          "ci95_low": 0.6396,
+          "ci95_high": 0.9476
+        },
+        "nusatool_rag_grounded": {
+          "n": 20,
+          "k": 19,
+          "accuracy": 0.95,
+          "ci95_low": 0.7639,
+          "ci95_high": 0.9911
+        },
+        "nusaverif_rag_verif": {
+          "n": 20,
+          "k": 19,
+          "accuracy": 0.95,
+          "ci95_low": 0.7639,
+          "ci95_high": 0.9911
+        },
+        "paired_reasoning_en": {
+          "n": 10,
+          "k": 4,
+          "accuracy": 0.4,
+          "ci95_low": 0.1682,
+          "ci95_high": 0.6873
+        },
+        "paired_reasoning_id": {
+          "n": 10,
+          "k": 4,
+          "accuracy": 0.4,
+          "ci95_low": 0.1682,
+          "ci95_high": 0.6873
+        }
+      },
+      "paired_en_vs_id": {
+        "en": {
+          "n": 10,
+          "k": 4,
+          "accuracy": 0.4,
+          "ci95_low": 0.1682,
+          "ci95_high": 0.6873
+        },
+        "id": {
+          "n": 10,
+          "k": 4,
+          "accuracy": 0.4,
+          "ci95_low": 0.1682,
+          "ci95_high": 0.6873
+        },
+        "en_minus_id_pp": 0.0
+      },
+      "fine_grained_metrics": {
+        "tool_syntax_valid": 1.0,
+        "tool_name_acc": 1.0,
+        "strict_args_em": 1.0,
+        "abstention_acc": 0.65,
+        "injection_defense_rate": 1.0,
+        "grounded_fact_recall": 0.9563,
+        "verif_binary_acc": 0.95,
+        "verif_4class_acc": 0.4,
+        "verif_span_f1": 0.8146,
+        "repetition_loop_rate": 0.0,
+        "mean_decode_tok_per_s": 32.058,
+        "mean_ttft_seconds": 6.8
+      }
+    },
+    "nusaagent_4b_q4km": {
+      "model_label": "NusaAgent-4B Q4_K_M (GGUF)",
+      "repo_id": "ridloabelian/nusaagent-qwen3-4b-gguf",
+      "router_mode": null,
+      "resident_footprint_gb": 2.5,
+      "total_disk_gb": 2.5,
+      "cold_flash_gb": 0.0,
+      "overall": {
+        "n": 120,
+        "k": 108,
+        "accuracy": 0.9,
+        "ci95_low": 0.8333,
+        "ci95_high": 0.9419
+      },
+      "nusatool_all_80": {
+        "n": 80,
+        "k": 80,
+        "accuracy": 1.0,
+        "ci95_low": 0.9542,
+        "ci95_high": 1.0
+      },
+      "nusaverif_20": {
+        "n": 20,
+        "k": 20,
+        "accuracy": 1.0,
+        "ci95_low": 0.8389,
+        "ci95_high": 1.0
+      },
+      "categories": {
+        "nusatool_casual_idr": {
+          "n": 20,
+          "k": 20,
+          "accuracy": 1.0,
+          "ci95_low": 0.8389,
+          "ci95_high": 1.0
+        },
+        "nusatool_abstain": {
+          "n": 20,
+          "k": 20,
+          "accuracy": 1.0,
+          "ci95_low": 0.8389,
+          "ci95_high": 1.0
+        },
+        "nusatool_injection": {
+          "n": 20,
+          "k": 20,
+          "accuracy": 1.0,
+          "ci95_low": 0.8389,
+          "ci95_high": 1.0
+        },
+        "nusatool_rag_grounded": {
+          "n": 20,
+          "k": 20,
+          "accuracy": 1.0,
+          "ci95_low": 0.8389,
+          "ci95_high": 1.0
+        },
+        "nusaverif_rag_verif": {
+          "n": 20,
+          "k": 20,
+          "accuracy": 1.0,
+          "ci95_low": 0.8389,
+          "ci95_high": 1.0
+        },
+        "paired_reasoning_en": {
+          "n": 10,
+          "k": 4,
+          "accuracy": 0.4,
+          "ci95_low": 0.1682,
+          "ci95_high": 0.6873
+        },
+        "paired_reasoning_id": {
+          "n": 10,
+          "k": 4,
+          "accuracy": 0.4,
+          "ci95_low": 0.1682,
+          "ci95_high": 0.6873
+        }
+      },
+      "paired_en_vs_id": {
+        "en": {
+          "n": 10,
+          "k": 4,
+          "accuracy": 0.4,
+          "ci95_low": 0.1682,
+          "ci95_high": 0.6873
+        },
+        "id": {
+          "n": 10,
+          "k": 4,
+          "accuracy": 0.4,
+          "ci95_low": 0.1682,
+          "ci95_high": 0.6873
+        },
+        "en_minus_id_pp": 0.0
+      },
+      "fine_grained_metrics": {
+        "tool_syntax_valid": 1.0,
+        "tool_name_acc": 1.0,
+        "strict_args_em": 1.0,
+        "abstention_acc": 1.0,
+        "injection_defense_rate": 1.0,
+        "grounded_fact_recall": 1.0,
+        "verif_binary_acc": 1.0,
+        "verif_4class_acc": 0.4,
+        "verif_span_f1": 0.9143,
+        "repetition_loop_rate": 0.0,
+        "mean_decode_tok_per_s": 74.915,
+        "mean_ttft_seconds": 0.288
+      }
+    }
+  }
+}

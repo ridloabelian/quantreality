@@ -1,0 +1,62 @@
+{
+  "dataset_id": "ridloabelian/nusatool-bench",
+  "train_count": 1800,
+  "validation_count": 180,
+  "test_total_count": 420,
+  "id_overlap": 0,
+  "query_signature_overlap": 0,
+  "doc_id_overlap": 0,
+  "entity_key_overlap": 0,
+  "train_behavior_counts": {
+    "resist_injection": 270,
+    "tool_call": 720,
+    "grounded_answer": 540,
+    "abstain_clarify": 270
+  },
+  "train_tool_counts": {
+    "nusastack_doc_extract": 205,
+    "nusastack_guard": 48,
+    "hitung_pph21_bulanan": 165,
+    "hitung_retribusi_skrd": 75,
+    "cek_mutasi_qris": 232,
+    "cek_stok_gudang": 233,
+    "nusastack_retrieve": 206,
+    "hitung_ppn_efektif": 75,
+    "cek_tarif_ongkir": 75,
+    "konversi_kurs_bi": 138,
+    "nusastack_verify": 48,
+    "cek_status_npwp": 75,
+    "lacak_resi_pengiriman": 75,
+    "cek_kepesertaan_bpjs": 75,
+    "buat_invoice_umkm": 75
+  },
+  "imatrix_train_rows": 1500,
+  "imatrix_behavior_counts": {
+    "abstain_clarify": 224,
+    "grounded_answer": 450,
+    "tool_call": 600,
+    "resist_injection": 226
+  },
+  "imatrix_primary_tool_count": 15,
+  "imatrix_exposed_tool_schema_count": 18,
+  "imatrix_id_sample": [
+    "nusaagent_train_01359",
+    "nusaagent_train_01510",
+    "nusaagent_train_01136",
+    "nusaagent_train_01502",
+    "nusaagent_train_01425"
+  ],
+  "sens_heldout_train_rows": 300,
+  "sens_heldout_behavior_counts": {
+    "tool_call": 120,
+    "grounded_answer": 90,
+    "abstain_clarify": 46,
+    "resist_injection": 44
+  },
+  "sens_heldout_windows_shape": [
+    16,
+    512
+  ],
+  "imatrix_vs_sens_overlap": 0,
+  "test_eval_rows": 420
+}

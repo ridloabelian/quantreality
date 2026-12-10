@@ -1,0 +1,28 @@
+# Large weights & binary artifacts (hosted on Hugging Face Hub, never Git)
+*.gguf
+*.bin
+*.safetensors
+*.imatrix
+*.pt
+*.pth
+*.onnx
+*.tar.gz
+
+# Secrets & environment
+.env
+.env.*
+*token*
+
+# Python / OS / IDE junk
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+dist/
+build/
+.DS_Store
+Thumbs.db
+*.log
+bench_qwen4/work/

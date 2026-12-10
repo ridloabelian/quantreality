@@ -1,0 +1,916 @@
+{
+  "methodology": "LookAtMyQuant sensitivity-guided mixed-precision allocation (per-tensor KL divergence on held-out train-only Indonesian tool/RAG windows + DP knapsack over GGUF tensor byte budgets)",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "lora_adapter": "ridloabelian/nusaagent-qwen3-4b-lora",
+  "imatrix_file": "nusaagent-id-tool.imatrix",
+  "calibration_zero_leakage": {
+    "dataset_id": "ridloabelian/nusatool-bench",
+    "train_count": 1800,
+    "validation_count": 180,
+    "test_total_count": 420,
+    "id_overlap": 0,
+    "query_signature_overlap": 0,
+    "doc_id_overlap": 0,
+    "entity_key_overlap": 0,
+    "train_behavior_counts": {
+      "resist_injection": 270,
+      "tool_call": 720,
+      "grounded_answer": 540,
+      "abstain_clarify": 270
+    },
+    "train_tool_counts": {
+      "nusastack_doc_extract": 205,
+      "nusastack_guard": 48,
+      "hitung_pph21_bulanan": 165,
+      "hitung_retribusi_skrd": 75,
+      "cek_mutasi_qris": 232,
+      "cek_stok_gudang": 233,
+      "nusastack_retrieve": 206,
+      "hitung_ppn_efektif": 75,
+      "cek_tarif_ongkir": 75,
+      "konversi_kurs_bi": 138,
+      "nusastack_verify": 48,
+      "cek_status_npwp": 75,
+      "lacak_resi_pengiriman": 75,
+      "cek_kepesertaan_bpjs": 75,
+      "buat_invoice_umkm": 75
+    },
+    "imatrix_train_rows": 1500,
+    "imatrix_behavior_counts": {
+      "abstain_clarify": 224,
+      "grounded_answer": 450,
+      "tool_call": 600,
+      "resist_injection": 226
+    },
+    "imatrix_primary_tool_count": 15,
+    "imatrix_exposed_tool_schema_count": 18,
+    "imatrix_id_sample": [
+      "nusaagent_train_01359",
+      "nusaagent_train_01510",
+      "nusaagent_train_01136",
+      "nusaagent_train_01502",
+      "nusaagent_train_01425"
+    ],
+    "sens_heldout_train_rows": 300,
+    "sens_heldout_behavior_counts": {
+      "tool_call": 120,
+      "grounded_answer": 90,
+      "abstain_clarify": 46,
+      "resist_injection": 44
+    },
+    "sens_heldout_windows_shape": [
+      16,
+      512
+    ],
+    "imatrix_vs_sens_overlap": 0,
+    "test_eval_rows": 420
+  },
+  "sensitivity_measurement": {
+    "kl_floor_bf16": 0.0,
+    "heldout_train_windows": [
+      4,
+      512
+    ],
+    "menu_candidates": [
+      "IQ2_XS",
+      "IQ3_XXS",
+      "IQ4_XS",
+      "Q2_K",
+      "Q3_K",
+      "Q4_K",
+      "Q5_K",
+      "Q6_K",
+      "Q8_0"
+    ],
+    "total_quantized_tensors": 253,
+    "overhead_bytes_metadata_and_norms": 6739392,
+    "mean_dkl_by_role_and_type": {
+      "attn_k": {
+        "IQ2_XS": 0.003,
+        "IQ3_XXS": 0.001113,
+        "IQ4_XS": 0.000566,
+        "Q2_K": 0.002332,
+        "Q3_K": 0.000882,
+        "Q4_K": 0.00055,
+        "Q5_K": 0.000447,
+        "Q6_K": 0.000422,
+        "Q8_0": 0.000415
+      },
+      "attn_output": {
+        "IQ2_XS": 0.002233,
+        "IQ3_XXS": 0.001151,
+        "IQ4_XS": 0.000565,
+        "Q2_K": 0.002482,
+        "Q3_K": 0.001065,
+        "Q4_K": 0.000592,
+        "Q5_K": 0.000445,
+        "Q6_K": 0.000421,
+        "Q8_0": 0.000402
+      },
+      "attn_q": {
+        "IQ2_XS": 0.002779,
+        "IQ3_XXS": 0.001379,
+        "IQ4_XS": 0.000598,
+        "Q2_K": 0.002095,
+        "Q3_K": 0.001079,
+        "Q4_K": 0.000523,
+        "Q5_K": 0.000443,
+        "Q6_K": 0.000432,
+        "Q8_0": 0.000422
+      },
+      "attn_v": {
+        "IQ2_XS": 0.003247,
+        "IQ3_XXS": 0.001252,
+        "IQ4_XS": 0.000565,
+        "Q2_K": 0.002894,
+        "Q3_K": 0.001219,
+        "Q4_K": 0.000565,
+        "Q5_K": 0.000456,
+        "Q6_K": 0.000435,
+        "Q8_0": 0.000411
+      },
+      "ffn_down": {
+        "IQ2_XS": 0.004433,
+        "IQ3_XXS": 0.002013,
+        "IQ4_XS": 0.000712,
+        "Q2_K": 0.003871,
+        "Q3_K": 0.001918,
+        "Q4_K": 0.000628,
+        "Q5_K": 0.000481,
+        "Q6_K": 0.000467,
+        "Q8_0": 0.000391
+      },
+      "ffn_gate": {
+        "IQ2_XS": 0.00394,
+        "IQ3_XXS": 0.001725,
+        "IQ4_XS": 0.00082,
+        "Q2_K": 0.003503,
+        "Q3_K": 0.001637,
+        "Q4_K": 0.000661,
+        "Q5_K": 0.000484,
+        "Q6_K": 0.000469,
+        "Q8_0": 0.000438
+      },
+      "ffn_up": {
+        "IQ2_XS": 0.004754,
+        "IQ3_XXS": 0.002332,
+        "IQ4_XS": 0.000847,
+        "Q2_K": 0.003962,
+        "Q3_K": 0.001645,
+        "Q4_K": 0.000666,
+        "Q5_K": 0.000483,
+        "Q6_K": 0.000437,
+        "Q8_0": 0.000382
+      },
+      "token_embd": {
+        "IQ2_XS": 0.090456,
+        "IQ3_XXS": 0.029292,
+        "IQ4_XS": 0.007491,
+        "Q2_K": 0.059512,
+        "Q3_K": 0.021066,
+        "Q4_K": 0.00529,
+        "Q5_K": 0.002097,
+        "Q6_K": 0.001429,
+        "Q8_0": 0.002072
+      }
+    }
+  },
+  "ablation_naive_q2_k": {
+    "filename": "nusaagent-qwen3-4b-naive-q2_k.gguf",
+    "imatrix_used": false,
+    "actual_file_bytes": 1669497792,
+    "actual_size_gb": 1.6695,
+    "actual_size_gib": 1.5548,
+    "tensor_type_histogram": {
+      "F32": 145,
+      "Q6_K": 1,
+      "Q2_K": 144,
+      "Q3_K": 72,
+      "Q4_K": 36
+    }
+  },
+  "tiers": {
+    "tier_a": {
+      "filename": "nusaagent-qwen3-4b-lamq-mixed-2_6bpw.gguf",
+      "label": "LookAtMyQuant Mixed-Precision Tier A (~1.55 GB)",
+      "target_file_bytes": 1550000000,
+      "actual_file_bytes": 1549587616,
+      "actual_size_gb": 1.5496,
+      "actual_size_gib": 1.4432,
+      "avg_weight_bpw": 3.069,
+      "avg_decoder_bpw": 3.069,
+      "effective_file_bpw_vs_4b": 3.082,
+      "predicted_total_dkl": 0.326438,
+      "tensor_type_histogram": {
+        "IQ4_XS": 54,
+        "IQ3_XXS": 123,
+        "Q2_K": 8,
+        "Q5_K": 1,
+        "IQ2_XS": 30,
+        "Q4_K": 15,
+        "Q3_K": 22
+      },
+      "mean_bpw_by_role": {
+        "attn_k": 4.113,
+        "attn_output": 2.866,
+        "attn_q": 3.068,
+        "attn_v": 4.29,
+        "ffn_down": 3.03,
+        "ffn_gate": 2.977,
+        "ffn_up": 3.049,
+        "token_embd": 3.062
+      },
+      "token_embd_type": "IQ3_XXS",
+      "planned_tensor_count": 253,
+      "mismatch_count": 0,
+      "mismatches": {},
+      "per_layer_allocation": {
+        "blk.0": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "Q2_K",
+          "attn_v": "Q5_K",
+          "ffn_down": "Q2_K",
+          "ffn_gate": "IQ2_XS",
+          "ffn_up": "IQ2_XS"
+        },
+        "blk.1": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "IQ2_XS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "Q4_K",
+          "ffn_down": "IQ2_XS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.2": {
+          "attn_k": "IQ3_XXS",
+          "attn_output": "IQ2_XS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "Q4_K",
+          "ffn_down": "IQ2_XS",
+          "ffn_gate": "Q2_K",
+          "ffn_up": "IQ2_XS"
+        },
+        "blk.3": {
+          "attn_k": "IQ3_XXS",
+          "attn_output": "IQ2_XS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ2_XS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "Q2_K"
+        },
+        "blk.4": {
+          "attn_k": "Q3_K",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.5": {
+          "attn_k": "Q3_K",
+          "attn_output": "IQ2_XS",
+          "attn_q": "IQ2_XS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.6": {
+          "attn_k": "Q3_K",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "IQ2_XS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "Q2_K"
+        },
+        "blk.7": {
+          "attn_k": "Q4_K",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "Q2_K",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "Q3_K",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "Q3_K"
+        },
+        "blk.8": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "Q3_K",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "Q3_K"
+        },
+        "blk.9": {
+          "attn_k": "Q4_K",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "IQ2_XS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ2_XS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.10": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "Q3_K",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.11": {
+          "attn_k": "Q4_K",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "Q3_K",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.12": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "Q3_K",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "Q3_K"
+        },
+        "blk.13": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "Q3_K",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.14": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.15": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "Q3_K",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.16": {
+          "attn_k": "Q4_K",
+          "attn_output": "Q3_K",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.17": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "IQ4_XS",
+          "attn_q": "IQ2_XS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ2_XS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.18": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ2_XS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.19": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "Q4_K",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.20": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ2_XS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.21": {
+          "attn_k": "Q4_K",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ2_XS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.22": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "Q3_K",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.23": {
+          "attn_k": "Q4_K",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "Q3_K",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.24": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "Q3_K",
+          "attn_v": "Q4_K",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.25": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "IQ2_XS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ2_XS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.26": {
+          "attn_k": "IQ3_XXS",
+          "attn_output": "IQ2_XS",
+          "attn_q": "Q2_K",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.27": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "IQ2_XS",
+          "attn_q": "Q2_K",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.28": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.29": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "IQ2_XS",
+          "attn_q": "Q3_K",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.30": {
+          "attn_k": "Q4_K",
+          "attn_output": "IQ2_XS",
+          "attn_q": "IQ4_XS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.31": {
+          "attn_k": "Q4_K",
+          "attn_output": "IQ2_XS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.32": {
+          "attn_k": "Q4_K",
+          "attn_output": "IQ2_XS",
+          "attn_q": "IQ4_XS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "Q3_K"
+        },
+        "blk.33": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "IQ2_XS",
+          "attn_q": "Q4_K",
+          "attn_v": "Q3_K",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.34": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "IQ2_XS",
+          "attn_q": "Q3_K",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ4_XS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.35": {
+          "attn_k": "IQ3_XXS",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "IQ2_XS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "Q4_K",
+          "ffn_up": "Q3_K"
+        }
+      }
+    },
+    "tier_b": {
+      "filename": "nusaagent-qwen3-4b-lamq-mixed-3_2bpw.gguf",
+      "label": "LookAtMyQuant Mixed-Precision Tier B (~1.95 GB)",
+      "target_file_bytes": 1950000000,
+      "actual_file_bytes": 1949185696,
+      "actual_size_gb": 1.9492,
+      "actual_size_gib": 1.8153,
+      "avg_weight_bpw": 3.863,
+      "avg_decoder_bpw": 3.822,
+      "effective_file_bpw_vs_4b": 3.877,
+      "predicted_total_dkl": 0.187977,
+      "tensor_type_histogram": {
+        "Q5_K": 36,
+        "IQ4_XS": 107,
+        "IQ3_XXS": 58,
+        "Q3_K": 29,
+        "Q4_K": 21,
+        "IQ2_XS": 1,
+        "Q2_K": 1
+      },
+      "mean_bpw_by_role": {
+        "attn_k": 4.861,
+        "attn_output": 3.715,
+        "attn_q": 3.675,
+        "attn_v": 4.875,
+        "ffn_down": 3.8,
+        "ffn_gate": 3.543,
+        "ffn_up": 4.009,
+        "token_embd": 4.25
+      },
+      "token_embd_type": "IQ4_XS",
+      "planned_tensor_count": 253,
+      "mismatch_count": 0,
+      "mismatches": {},
+      "per_layer_allocation": {
+        "blk.0": {
+          "attn_k": "Q5_K",
+          "attn_output": "IQ4_XS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "Q5_K",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.1": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "Q3_K",
+          "attn_q": "Q3_K",
+          "attn_v": "Q4_K",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ4_XS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.2": {
+          "attn_k": "IQ3_XXS",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "Q4_K",
+          "ffn_down": "IQ2_XS",
+          "ffn_gate": "Q2_K",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.3": {
+          "attn_k": "Q4_K",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "Q4_K",
+          "ffn_down": "Q3_K",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "Q4_K"
+        },
+        "blk.4": {
+          "attn_k": "Q3_K",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ4_XS",
+          "ffn_up": "IQ4_XS"
+        },
+        "blk.5": {
+          "attn_k": "Q4_K",
+          "attn_output": "IQ4_XS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ4_XS",
+          "ffn_gate": "IQ4_XS",
+          "ffn_up": "IQ4_XS"
+        },
+        "blk.6": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "IQ4_XS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "Q4_K",
+          "ffn_down": "Q4_K",
+          "ffn_gate": "IQ4_XS",
+          "ffn_up": "IQ4_XS"
+        },
+        "blk.7": {
+          "attn_k": "Q4_K",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "Q4_K",
+          "attn_v": "Q5_K",
+          "ffn_down": "Q3_K",
+          "ffn_gate": "IQ4_XS",
+          "ffn_up": "IQ4_XS"
+        },
+        "blk.8": {
+          "attn_k": "Q5_K",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ4_XS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ4_XS"
+        },
+        "blk.9": {
+          "attn_k": "Q5_K",
+          "attn_output": "Q3_K",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ4_XS",
+          "ffn_gate": "IQ4_XS",
+          "ffn_up": "IQ4_XS"
+        },
+        "blk.10": {
+          "attn_k": "Q5_K",
+          "attn_output": "IQ4_XS",
+          "attn_q": "Q3_K",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ4_XS",
+          "ffn_gate": "Q3_K",
+          "ffn_up": "IQ4_XS"
+        },
+        "blk.11": {
+          "attn_k": "Q5_K",
+          "attn_output": "Q3_K",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "Q5_K",
+          "ffn_down": "IQ4_XS",
+          "ffn_gate": "Q3_K",
+          "ffn_up": "IQ4_XS"
+        },
+        "blk.12": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "IQ4_XS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "Q5_K",
+          "ffn_down": "IQ4_XS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ4_XS"
+        },
+        "blk.13": {
+          "attn_k": "Q5_K",
+          "attn_output": "IQ4_XS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ4_XS",
+          "ffn_gate": "IQ4_XS",
+          "ffn_up": "IQ4_XS"
+        },
+        "blk.14": {
+          "attn_k": "Q5_K",
+          "attn_output": "IQ4_XS",
+          "attn_q": "IQ4_XS",
+          "attn_v": "Q5_K",
+          "ffn_down": "IQ4_XS",
+          "ffn_gate": "Q3_K",
+          "ffn_up": "IQ4_XS"
+        },
+        "blk.15": {
+          "attn_k": "Q5_K",
+          "attn_output": "IQ4_XS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "Q5_K",
+          "ffn_down": "IQ4_XS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ4_XS"
+        },
+        "blk.16": {
+          "attn_k": "Q4_K",
+          "attn_output": "IQ4_XS",
+          "attn_q": "Q3_K",
+          "attn_v": "Q5_K",
+          "ffn_down": "Q4_K",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ4_XS"
+        },
+        "blk.17": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "IQ4_XS",
+          "attn_q": "IQ4_XS",
+          "attn_v": "Q5_K",
+          "ffn_down": "IQ4_XS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ4_XS"
+        },
+        "blk.18": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "IQ4_XS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ4_XS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "Q3_K"
+        },
+        "blk.19": {
+          "attn_k": "Q5_K",
+          "attn_output": "IQ4_XS",
+          "attn_q": "Q3_K",
+          "attn_v": "Q5_K",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ4_XS"
+        },
+        "blk.20": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "IQ4_XS",
+          "attn_q": "IQ4_XS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "Q3_K",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ4_XS"
+        },
+        "blk.21": {
+          "attn_k": "Q5_K",
+          "attn_output": "IQ4_XS",
+          "attn_q": "IQ4_XS",
+          "attn_v": "Q5_K",
+          "ffn_down": "Q3_K",
+          "ffn_gate": "Q3_K",
+          "ffn_up": "IQ4_XS"
+        },
+        "blk.22": {
+          "attn_k": "Q5_K",
+          "attn_output": "Q4_K",
+          "attn_q": "Q5_K",
+          "attn_v": "Q5_K",
+          "ffn_down": "IQ4_XS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "Q3_K"
+        },
+        "blk.23": {
+          "attn_k": "Q5_K",
+          "attn_output": "IQ4_XS",
+          "attn_q": "IQ4_XS",
+          "attn_v": "Q5_K",
+          "ffn_down": "IQ4_XS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ4_XS"
+        },
+        "blk.24": {
+          "attn_k": "Q5_K",
+          "attn_output": "IQ4_XS",
+          "attn_q": "IQ4_XS",
+          "attn_v": "Q5_K",
+          "ffn_down": "IQ4_XS",
+          "ffn_gate": "Q3_K",
+          "ffn_up": "IQ4_XS"
+        },
+        "blk.25": {
+          "attn_k": "Q4_K",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "Q3_K",
+          "attn_v": "Q5_K",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "Q3_K"
+        },
+        "blk.26": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.27": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "Q3_K",
+          "attn_q": "IQ4_XS",
+          "attn_v": "Q5_K",
+          "ffn_down": "Q3_K",
+          "ffn_gate": "IQ3_XXS",
+          "ffn_up": "IQ4_XS"
+        },
+        "blk.28": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "Q3_K",
+          "attn_q": "IQ4_XS",
+          "attn_v": "Q5_K",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "Q3_K",
+          "ffn_up": "Q3_K"
+        },
+        "blk.29": {
+          "attn_k": "Q5_K",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "Q3_K",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "Q3_K",
+          "ffn_up": "IQ3_XXS"
+        },
+        "blk.30": {
+          "attn_k": "Q4_K",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "IQ4_XS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ3_XXS",
+          "ffn_gate": "IQ4_XS",
+          "ffn_up": "IQ4_XS"
+        },
+        "blk.31": {
+          "attn_k": "Q5_K",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "IQ4_XS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ4_XS",
+          "ffn_gate": "IQ4_XS",
+          "ffn_up": "IQ4_XS"
+        },
+        "blk.32": {
+          "attn_k": "Q5_K",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "IQ4_XS",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ4_XS",
+          "ffn_gate": "Q3_K",
+          "ffn_up": "IQ4_XS"
+        },
+        "blk.33": {
+          "attn_k": "Q5_K",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "Q4_K",
+          "attn_v": "Q4_K",
+          "ffn_down": "IQ4_XS",
+          "ffn_gate": "IQ4_XS",
+          "ffn_up": "IQ4_XS"
+        },
+        "blk.34": {
+          "attn_k": "Q5_K",
+          "attn_output": "IQ3_XXS",
+          "attn_q": "Q4_K",
+          "attn_v": "IQ4_XS",
+          "ffn_down": "IQ4_XS",
+          "ffn_gate": "Q4_K",
+          "ffn_up": "IQ4_XS"
+        },
+        "blk.35": {
+          "attn_k": "IQ4_XS",
+          "attn_output": "IQ4_XS",
+          "attn_q": "IQ3_XXS",
+          "attn_v": "Q5_K",
+          "ffn_down": "IQ4_XS",
+          "ffn_gate": "Q4_K",
+          "ffn_up": "Q4_K"
+        }
+      }
+    }
+  }
+}

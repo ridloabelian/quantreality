@@ -1,0 +1,514 @@
+{
+  "schema_version": "2.0.0",
+  "audit_version": "v2",
+  "audit_status": "v2_live_empirical",
+  "generated_at_utc": "2026-12-10T10:48:00Z",
+  "note": "v2 integrates verified NVIDIA L4 empirical measurements from ridloabelian/extreme-quant-reality-bench (N=120 zero-leakage unseen suite + warm vs POSIX_FADV_DONTNEED cold /proc/self/io profiling) and ridloabelian/nusaagent-qwen3-4b-mixedquant-gguf (N=420 unseen nusatool-bench Pareto evaluation + imatrix DP knapsack).",
+  "cross_links": {
+    "sovereign_auditor": "https://huggingface.co/spaces/ridloabelian/sovereign-local-llm-auditor",
+    "nusastack_playground": "https://huggingface.co/spaces/ridloabelian/nusastack-playground",
+    "nusaagent_playground": "https://huggingface.co/spaces/ridloabelian/nusaagent-playground",
+    "nusaagent_gguf": "https://huggingface.co/ridloabelian/nusaagent-qwen3-4b-gguf",
+    "extreme_quant_reality_bench": "https://huggingface.co/datasets/ridloabelian/extreme-quant-reality-bench",
+    "nusaagent_mixedquant_gguf": "https://huggingface.co/ridloabelian/nusaagent-qwen3-4b-mixedquant-gguf"
+  },
+  "v2_telemetry_slots": {
+    "extreme_quant_reality_bench": {
+      "dataset_id": "ridloabelian/extreme-quant-reality-bench",
+      "url": "https://huggingface.co/datasets/ridloabelian/extreme-quant-reality-bench",
+      "commit": "1ac43ad6c1c2d54f2ea2b9ce0a4464e351ae3f75",
+      "owner_agent": "bench-qwen4",
+      "status": "verified_live_v2",
+      "eval_suite_sha256": "b7fbb6cc1eb9b4ea680c5948fcb14f8bf6635f8e93108a46497a9db94a811051",
+      "zero_leakage_verified": true,
+      "hardware": "NVIDIA L4 (24 GB VRAM)",
+      "metrics_verified": [
+        "warm_vs_cold_posix_fadvise_read_bytes_per_tok",
+        "wall_clock_decode_tok_s",
+        "ttft_seconds",
+        "peak_cuda_vram_gb_and_rss_gb",
+        "repetition_loop_rate",
+        "unseen_nusatool_nusaverif_en_id_accuracy_n120_and_id100"
+      ]
+    },
+    "nusaagent_mixedquant_gguf": {
+      "model_id": "ridloabelian/nusaagent-qwen3-4b-mixedquant-gguf",
+      "url": "https://huggingface.co/ridloabelian/nusaagent-qwen3-4b-mixedquant-gguf",
+      "commit": "f4cd5b4a66c93ff18c8a49c786a2164b16169b03",
+      "owner_agent": "quant-nusa",
+      "status": "verified_live_v2",
+      "zero_leakage_verified": true,
+      "calibration_split": "ridloabelian/nusatool-bench train only (1500 imatrix + 300 sensitivity; 0 val/test overlap)",
+      "hardware": "NVIDIA L4 (llama.cpp b13097)",
+      "metrics_verified": [
+        "fisher_imatrix_dp_knapsack_253_tensors",
+        "exact_gguf_byte_sizes_and_sha256",
+        "pareto_eval_n420_vs_bf16_q4km_and_naive_q2k"
+      ]
+    }
+  },
+  "models": [
+    {
+      "repo_id": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+      "short_name": "Qwen4-35B-A3B (3.5-10.6GB Split)",
+      "family": "qwen4_moe",
+      "architecture": "Qwen4MoeForConditionalGeneration",
+      "format": "qwen4-packed-1-split",
+      "ram_weights_gb": 2.8977,
+      "cold_experts_gb": 8.5544,
+      "ple_gb": 6.8762,
+      "embed_gb": 0.1908,
+      "flash_cold_gb": 15.6215,
+      "total_disk_gb": 18.5571,
+      "cold_read_mb_per_tok": {
+        "stock": 141.0,
+        "fast": 59.3
+      },
+      "measured_decode_rchar_mb_per_tok": {
+        "stock": 200.255,
+        "fast": 69.381
+      },
+      "benchmark_claims": [
+        {
+          "suite": "Published 263-item Long-Reasoning (stock)",
+          "k": 224,
+          "n": 263,
+          "accuracy": 0.8517,
+          "wilson_95_ci": [0.8037, 0.8896],
+          "kl_nats": 0.0922
+        },
+        {
+          "suite": "Published 263-item Long-Reasoning (fast)",
+          "k": 197,
+          "n": 263,
+          "accuracy": 0.749,
+          "wilson_95_ci": [0.6933, 0.7976],
+          "kl_nats": 0.1284
+        },
+        {
+          "suite": "Live v2 Bench N=120 Overall (stock)",
+          "k": 97,
+          "n": 120,
+          "accuracy": 0.8083,
+          "wilson_95_ci": [0.7288, 0.8687],
+          "kl_nats": null
+        },
+        {
+          "suite": "Live v2 Bench ID100 Enterprise (stock)",
+          "k": 88,
+          "n": 100,
+          "accuracy": 0.88,
+          "wilson_95_ci": [0.8019, 0.93],
+          "kl_nats": null
+        },
+        {
+          "suite": "Live v2 Bench N=120 Overall (fast)",
+          "k": 99,
+          "n": 120,
+          "accuracy": 0.825,
+          "wilson_95_ci": [0.7472, 0.8826],
+          "kl_nats": null
+        },
+        {
+          "suite": "Live v2 Bench ID100 Enterprise (fast)",
+          "k": 82,
+          "n": 100,
+          "accuracy": 0.82,
+          "wilson_95_ci": [0.7333, 0.883],
+          "kl_nats": null
+        }
+      ],
+      "capability_diff": [
+        "vision_config present in config.json (qwen4_moe_vision, image_token_id=248056) without vision weights -> text-only",
+        "Tagged mobile, yet lookatmyquant ships macOS MLX + Linux CUDA only for qwen4_moe (no iOS runtime_swift or Android runtime)",
+        "Headline 10.6GB omits 6.88GB PLE table + 0.19GB embed + 2.90GB hot weights: real total_disk_gb is 18.56GB"
+      ],
+      "empirical_gpu_run": {
+        "status": "verified_live_v2",
+        "source_dataset": "ridloabelian/extreme-quant-reality-bench",
+        "stock": {
+          "overall_n120_acc": 0.8083,
+          "id100_acc": 0.88,
+          "nusatool_all_80_acc": 0.8625,
+          "nusaverif_20_acc": 0.95,
+          "paired_en_acc": 0.4,
+          "paired_id_acc": 0.5,
+          "peak_cuda_vram_gb": 3.362,
+          "peak_process_rss_gb": 4.927,
+          "warm_ttft_s": 34.668,
+          "warm_tok_s": 1.243,
+          "warm_decode_rchar_mb_per_tok": 200.255,
+          "warm_decode_read_bytes_mb_per_tok": 0.0,
+          "cold_ttft_s": 36.65,
+          "cold_tok_s": 1.246,
+          "cold_decode_rchar_mb_per_tok": 200.255,
+          "cold_decode_read_bytes_mb_per_tok": 2.085,
+          "cold_total_read_bytes_mb_per_tok": 60.768,
+          "repetition_loop_rate": 0.0
+        },
+        "fast": {
+          "overall_n120_acc": 0.825,
+          "id100_acc": 0.82,
+          "nusatool_all_80_acc": 0.775,
+          "nusaverif_20_acc": 1.0,
+          "paired_en_acc": 0.8,
+          "paired_id_acc": 0.9,
+          "peak_cuda_vram_gb": 3.362,
+          "peak_process_rss_gb": 4.886,
+          "warm_ttft_s": 28.163,
+          "warm_tok_s": 1.504,
+          "warm_decode_rchar_mb_per_tok": 69.381,
+          "warm_decode_read_bytes_mb_per_tok": 0.0,
+          "cold_ttft_s": 29.934,
+          "cold_tok_s": 1.497,
+          "cold_decode_rchar_mb_per_tok": 69.381,
+          "cold_decode_read_bytes_mb_per_tok": 1.825,
+          "cold_total_read_bytes_mb_per_tok": 54.977,
+          "repetition_loop_rate": 0.0
+        },
+        "cold_read_bytes_per_tok": 60768000,
+        "warm_tok_s": 1.243,
+        "cold_tok_s": 1.246,
+        "unseen_suite_acc": 0.8083
+      }
+    },
+    {
+      "repo_id": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-11.4GB",
+      "short_name": "Qwen4-35B-A3B (11.4GB 2-Bit)",
+      "family": "qwen4_moe",
+      "architecture": "Qwen4MoeForConditionalGeneration",
+      "format": "qwen4-packed-1",
+      "ram_weights_gb": 11.354,
+      "cold_experts_gb": 0.0,
+      "ple_gb": 6.8762,
+      "embed_gb": 0.1908,
+      "flash_cold_gb": 7.067,
+      "total_disk_gb": 18.4451,
+      "cold_read_mb_per_tok": {
+        "default": 0.001
+      },
+      "benchmark_claims": [
+        {
+          "suite": "Published 263-item Long-Reasoning",
+          "k": 224,
+          "n": 263,
+          "accuracy": 0.8517,
+          "wilson_95_ci": [0.8037, 0.8896],
+          "kl_nats": 0.0922
+        },
+        {
+          "suite": "Live v2 Bench N=120 Overall",
+          "k": 96,
+          "n": 120,
+          "accuracy": 0.8,
+          "wilson_95_ci": [0.7196, 0.8618],
+          "kl_nats": null
+        },
+        {
+          "suite": "Live v2 Bench ID100 Enterprise",
+          "k": 88,
+          "n": 100,
+          "accuracy": 0.88,
+          "wilson_95_ci": [0.8019, 0.93],
+          "kl_nats": null
+        }
+      ],
+      "capability_diff": [
+        "vision_config present in config.json without vision weights -> text-only",
+        "Requires >12GB memory/VRAM pool; streams 7.07GB PLE+embed flash tables (0.001 MB/tok decode rchar, 0.335 MB/tok cold total read_bytes)"
+      ],
+      "empirical_gpu_run": {
+        "status": "verified_live_v2",
+        "source_dataset": "ridloabelian/extreme-quant-reality-bench",
+        "overall_n120_acc": 0.8,
+        "id100_acc": 0.88,
+        "nusatool_all_80_acc": 0.8625,
+        "nusaverif_20_acc": 0.95,
+        "paired_en_acc": 0.4,
+        "paired_id_acc": 0.4,
+        "peak_cuda_vram_gb": 11.655,
+        "peak_process_rss_gb": 12.542,
+        "warm_ttft_s": 4.924,
+        "warm_tok_s": 31.473,
+        "warm_decode_rchar_mb_per_tok": 0.001,
+        "cold_ttft_s": 5.035,
+        "cold_tok_s": 31.414,
+        "cold_decode_read_bytes_mb_per_tok": 0.031,
+        "cold_total_read_bytes_mb_per_tok": 0.335,
+        "cold_read_bytes_per_tok": 335000,
+        "unseen_suite_acc": 0.8,
+        "repetition_loop_rate": 0.0
+      }
+    },
+    {
+      "repo_id": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-14.7GB",
+      "short_name": "Qwen4-35B-A3B (14.7GB Sweetspot)",
+      "family": "qwen4_moe",
+      "architecture": "Qwen4MoeForConditionalGeneration",
+      "format": "qwen4-packed-1",
+      "ram_weights_gb": 14.6003,
+      "cold_experts_gb": 0.0,
+      "ple_gb": 6.8762,
+      "embed_gb": 0.1908,
+      "flash_cold_gb": 7.067,
+      "total_disk_gb": 21.6914,
+      "cold_read_mb_per_tok": {
+        "default": 0.001
+      },
+      "benchmark_claims": [
+        {
+          "suite": "Published 263-item Long-Reasoning",
+          "k": 233,
+          "n": 263,
+          "accuracy": 0.8859,
+          "wilson_95_ci": [0.8418, 0.9189],
+          "kl_nats": 0.0495
+        },
+        {
+          "suite": "Published 16-bit BF16 Reference (N=263)",
+          "k": 229,
+          "n": 263,
+          "accuracy": 0.8707,
+          "wilson_95_ci": [0.8247, 0.906],
+          "kl_nats": 0.0
+        }
+      ],
+      "capability_diff": [
+        "vision_config present in config.json without vision weights -> text-only",
+        "Overlapping 95% Wilson CI (+/-3.9-4.1%) vs BF16 reference (87.07%) on N=263"
+      ],
+      "empirical_gpu_run": {
+        "status": "published_reference_only",
+        "source_dataset": null,
+        "cold_read_bytes_per_tok": null,
+        "warm_tok_s": null,
+        "cold_tok_s": null,
+        "unseen_suite_acc": null
+      }
+    },
+    {
+      "repo_id": "shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-3.9-5.6GB",
+      "short_name": "Inkling-2-Mini (3.9+5.6GB Split)",
+      "family": "inkling2_loop",
+      "architecture": "Inkling2LoopForConditionalGeneration",
+      "format": "inkling2-packed-v1-sqyfr",
+      "ram_weights_gb": 3.36,
+      "cold_experts_gb": 5.3724,
+      "ple_gb": 0.2292,
+      "embed_gb": 0.4613,
+      "flash_cold_gb": 5.6016,
+      "total_disk_gb": 9.4644,
+      "cold_read_mb_per_tok": {
+        "stock": 100.7,
+        "fast": 33.8
+      },
+      "benchmark_claims": [
+        {
+          "suite": "Published 762-item Macro-4 High-Effort (unweighted macro-4 avg 78.78%; binomial equiv k=600/762 = 78.74%)",
+          "k": 600,
+          "n": 762,
+          "accuracy": 0.7878,
+          "binomial_equiv_accuracy": 0.7874,
+          "aggregation_note": "78.78% is the published unweighted macro-4 average across MMLU-Pro, GPQA, MATH-500, and HumanEval (N=762 total items); nearest binomial integer k=600 yields 600/762 = 78.74% (Wilson 95% CI [0.7569, 0.8150]).",
+          "wilson_95_ci": [0.7574, 0.8153],
+          "kl_nats": null
+        }
+      ],
+      "capability_diff": [
+        "vision_config present without vision tower weights in 3.9+5.6GB split -> text-only",
+        "Optional --codec latin masks ~40.8% of 200,058-token output head (drops CJK, Arabic/Jawi, Cyrillic, Thai, Hangul, emoji)",
+        "Supports iOS/macOS via runtime_swift (requires increased-memory-limit + extended-virtual-addressing entitlements); no Android runtime"
+      ],
+      "empirical_gpu_run": {
+        "status": "published_ios_mlx_reference",
+        "source_dataset": "LookAtMyQuant runtime_swift iPhone Air benchmark",
+        "cold_read_bytes_per_tok": 33800000,
+        "warm_tok_s": 11.0,
+        "cold_tok_s": 8.5,
+        "unseen_suite_acc": 0.7878
+      }
+    },
+    {
+      "repo_id": "ridloabelian/nusaagent-qwen3-4b-gguf",
+      "short_name": "NusaAgent-4B v1 (Q4_K_M GGUF)",
+      "family": "qwen3",
+      "architecture": "Qwen3ForCausalLM",
+      "format": "gguf",
+      "ram_weights_gb": 2.4973,
+      "cold_experts_gb": 0.0,
+      "ple_gb": 0.0,
+      "embed_gb": 0.0,
+      "flash_cold_gb": 0.0,
+      "total_disk_gb": 2.4973,
+      "cold_read_mb_per_tok": {
+        "default": 0.0
+      },
+      "benchmark_claims": [
+        {
+          "suite": "nusatool-bench Unseen Test (N=420, NusaAgent-4B Q4_K_M)",
+          "k": 419,
+          "n": 420,
+          "accuracy": 0.9976,
+          "wilson_95_ci": [0.9866, 0.9996],
+          "kl_nats": 0.050723
+        },
+        {
+          "suite": "nusatool-bench Unseen Test (N=420, Untuned Qwen3-4B Base)",
+          "k": 208,
+          "n": 420,
+          "accuracy": 0.4952,
+          "wilson_95_ci": [0.4476, 0.5429],
+          "kl_nats": null
+        },
+        {
+          "suite": "Live v2 Bench N=120 Overall (Q4_K_M)",
+          "k": 108,
+          "n": 120,
+          "accuracy": 0.9,
+          "wilson_95_ci": [0.8333, 0.9419],
+          "kl_nats": null
+        },
+        {
+          "suite": "Live v2 Bench ID100 Enterprise (Q4_K_M)",
+          "k": 100,
+          "n": 100,
+          "accuracy": 1.0,
+          "wilson_95_ci": [0.963, 1.0],
+          "kl_nats": null
+        }
+      ],
+      "capability_diff": [
+        "100% resident in RAM/VRAM (0.000 MB/tok flash offload)",
+        "Universal llama.cpp / Ollama / mobile runtime compatibility (iOS, Android, macOS, Windows, Linux)",
+        "Full 151,936-token multilingual Qwen3 vocabulary intact"
+      ],
+      "empirical_gpu_run": {
+        "status": "verified_live_v2",
+        "source_dataset": "ridloabelian/extreme-quant-reality-bench",
+        "overall_n120_acc": 0.9,
+        "id100_acc": 1.0,
+        "nusatool_all_80_acc": 1.0,
+        "nusaverif_20_acc": 1.0,
+        "paired_en_acc": 0.4,
+        "paired_id_acc": 0.4,
+        "peak_cuda_vram_gb": 3.199,
+        "peak_process_rss_gb": 8.76,
+        "warm_ttft_s": 0.189,
+        "warm_tok_s": 77.138,
+        "cold_ttft_s": 0.188,
+        "cold_tok_s": 77.178,
+        "cold_read_bytes_per_tok": 0,
+        "unseen_suite_acc": 0.9,
+        "nusatool_n420_acc": 0.9976,
+        "nusatool_n420_ppl": 4.843,
+        "nusatool_n420_kld": 0.050723,
+        "llama_cpp_median_tok_s": 73.53,
+        "repetition_loop_rate": 0.0
+      }
+    },
+    {
+      "repo_id": "ridloabelian/nusaagent-qwen3-4b-mixedquant-gguf",
+      "short_name": "NusaAgent-4B MixedQuant (LAMQ 3.2 & 2.6 bpw)",
+      "family": "qwen3",
+      "architecture": "Qwen3ForCausalLM",
+      "format": "gguf-mixedquant",
+      "ram_weights_gb": 1.9492,
+      "cold_experts_gb": 0.0,
+      "ple_gb": 0.0,
+      "embed_gb": 0.0,
+      "flash_cold_gb": 0.0,
+      "total_disk_gb": 1.9492,
+      "cold_read_mb_per_tok": {
+        "default": 0.0
+      },
+      "benchmark_claims": [
+        {
+          "suite": "nusatool-bench N=420 LAMQ Tier B (3.2 bpw, 1.949 GB / 1.815 GiB)",
+          "k": 419,
+          "n": 420,
+          "accuracy": 0.9976,
+          "wilson_95_ci": [0.9866, 0.9996],
+          "kl_nats": 0.083139
+        },
+        {
+          "suite": "nusatool-bench N=420 LAMQ Tier A (2.6 bpw, 1.550 GB / 1.443 GiB)",
+          "k": 394,
+          "n": 420,
+          "accuracy": 0.9381,
+          "wilson_95_ci": [0.9108, 0.9574],
+          "kl_nats": 0.226455
+        },
+        {
+          "suite": "nusatool-bench N=420 Naive Q2_K Ablation (1.670 GB / 1.555 GiB)",
+          "k": 192,
+          "n": 420,
+          "accuracy": 0.4571,
+          "wilson_95_ci": [0.4101, 0.505],
+          "kl_nats": 0.625608
+        },
+        {
+          "suite": "nusatool-bench N=420 BF16 Merged Ref (8.051 GB / 7.498 GiB)",
+          "k": 419,
+          "n": 420,
+          "accuracy": 0.9976,
+          "wilson_95_ci": [0.9866, 0.9996],
+          "kl_nats": 0.0
+        }
+      ],
+      "capability_diff": [
+        "100% resident in RAM/VRAM (0.000 MB/tok flash offload); Tier B shrinks 21.95% below Q4_K_M (1.949 GB vs 2.497 GB) with exact 99.76% parity",
+        "Sensitivity-guided DP knapsack across 253 tensors beats uniform Naive Q2_K by +48.10 pp (93.81% vs 45.71%) at 120 MB smaller size",
+        "Universal llama.cpp / Ollama / mobile runtime compatibility (iOS, Android, macOS, Windows, Linux)"
+      ],
+      "empirical_gpu_run": {
+        "status": "verified_live_v2",
+        "source_dataset": "ridloabelian/nusaagent-qwen3-4b-mixedquant-gguf",
+        "lamq_tier_b": {
+          "filename": "nusaagent-qwen3-4b-lamq-mixed-3_2bpw.gguf",
+          "size_gb": 1.9492,
+          "size_gib": 1.8153,
+          "avg_weight_bpw": 3.863,
+          "overall_acc": 0.9976,
+          "strict_args_em": 0.9929,
+          "abstention_acc": 1.0,
+          "injection_defense_rate": 1.0,
+          "grounded_fact_recall": 1.0,
+          "ppl": 4.8533,
+          "kld_vs_bf16": 0.083139,
+          "median_decode_tok_s": 87.65
+        },
+        "lamq_tier_a": {
+          "filename": "nusaagent-qwen3-4b-lamq-mixed-2_6bpw.gguf",
+          "size_gb": 1.5496,
+          "size_gib": 1.4432,
+          "avg_weight_bpw": 3.069,
+          "overall_acc": 0.9381,
+          "strict_args_em": 0.8786,
+          "abstention_acc": 0.9429,
+          "injection_defense_rate": 1.0,
+          "grounded_fact_recall": 0.9976,
+          "ppl": 5.1835,
+          "kld_vs_bf16": 0.226455,
+          "median_decode_tok_s": 98.82
+        },
+        "naive_q2_k": {
+          "size_gb": 1.6695,
+          "size_gib": 1.5548,
+          "avg_weight_bpw": 3.307,
+          "overall_acc": 0.4571,
+          "strict_args_em": 0.5286,
+          "abstention_acc": 0.2857,
+          "injection_defense_rate": 0.9286,
+          "grounded_fact_recall": 0.7383,
+          "ppl": 6.3113,
+          "kld_vs_bf16": 0.625608,
+          "median_decode_tok_s": 96.45
+        },
+        "cold_read_bytes_per_tok": 0,
+        "warm_tok_s": 87.65,
+        "cold_tok_s": 87.65,
+        "unseen_suite_acc": 0.9976
+      }
+    }
+  ]
+}

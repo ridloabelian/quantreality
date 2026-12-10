@@ -1,0 +1,26 @@
+{
+  "total_items": 120,
+  "sha256_eval_suite_n120_jsonl": "b7fbb6cc1eb9b4ea680c5948fcb14f8bf6635f8e93108a46497a9db94a811051",
+  "zero_leakage_verified": true,
+  "nusatool_train_val_overlap": 0,
+  "nusaverif_train_val_id_overlap": 0,
+  "nusaverif_train_val_cluster_overlap": 0,
+  "categories": {
+    "nusatool_abstain": 20,
+    "nusatool_casual_idr": 20,
+    "nusatool_injection": 20,
+    "nusatool_rag_grounded": 20,
+    "nusaverif_rag_verif": 20,
+    "paired_reasoning_en": 10,
+    "paired_reasoning_id": 10
+  },
+  "source_splits": {
+    "test_abstention_and_injection_defense": 40,
+    "test_casual_code_switch_tools": 20,
+    "test_long_context_hallucination": 6,
+    "test_multi_step_rag_grounded": 20,
+    "test_paired_reasoning": 20,
+    "test_span_negation_unsupported": 9,
+    "test_span_numeric_legal": 5
+  }
+}
