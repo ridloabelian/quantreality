@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using the metadata below."
+type: software
+title: "QuantReality: Empirical Audit of Flash-Offloaded 35B MoEs vs. Sub-2GB Edge GGUFs"
+authors:
+  - family-names: "Abelian"
+    given-names: "Ridlo"
+repository-code: "https://github.com/ridloabelian/quantreality"
+url: "https://github.com/ridloabelian/quantreality"
+version: "1.0.0"
+date-released: "2026-12-17"
+license: "Apache-2.0"
